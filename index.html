@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Begleitseite — Webseiten mit KI-Agenten generieren</title>
+<meta name="description" content="Alle Prompts, SQL-Snippets und Vorlagen aus dem Buch 'Webseiten mit KI-Agenten generieren' von Franco de la Corte — zum direkten Kopieren.">
+<style>
+:root {
+  --bg: #0f1117; --panel: #181b24; --panel2: #1f2330; --text: #e8eaf0;
+  --muted: #9aa1b2; --accent: #7c5cff; --border: #2a2f3e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+header { padding:48px 24px 32px; text-align:center; background:linear-gradient(160deg,#181b24,#0f1117); border-bottom:1px solid var(--border); }
+header h1 { font-size:1.7rem; margin-bottom:8px; }
+header p { color:var(--muted); max-width:640px; margin:0 auto; }
+.search-wrap { max-width:640px; margin:24px auto 0; display:flex; gap:8px; }
+#search { flex:1; padding:12px 16px; border-radius:10px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-size:1rem; }
+#search:focus { outline:2px solid var(--accent); }
+nav { position:sticky; top:0; z-index:10; background:rgba(15,17,23,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); overflow-x:auto; white-space:nowrap; padding:10px 16px; }
+nav a { color:var(--muted); text-decoration:none; font-size:.85rem; padding:6px 12px; border-radius:8px; display:inline-block; }
+nav a:hover { color:var(--text); background:var(--panel2); }
+main { max-width:860px; margin:0 auto; padding:24px 16px 80px; }
+section { margin-top:40px; }
+h2 { font-size:1.15rem; padding-bottom:8px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:12px; margin-bottom:16px; overflow:hidden; }
+.card-head { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--panel2); }
+.badge { font-size:.7rem; font-weight:600; color:#fff; padding:3px 8px; border-radius:6px; flex-shrink:0; }
+.label { font-size:.82rem; color:var(--muted); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.copy { flex-shrink:0; background:var(--accent); color:#fff; border:none; padding:6px 14px; border-radius:8px; font-size:.8rem; cursor:pointer; font-weight:600; }
+.copy:hover { opacity:.85; }
+.copy.done { background:#22c55e; }
+pre { padding:14px 16px; overflow-x:auto; font-size:.82rem; line-height:1.5; }
+code { font-family:"SF Mono",Menlo,Consolas,monospace; color:#d6deeb; }
+.hidden { display:none; }
+footer { text-align:center; color:var(--muted); font-size:.8rem; padding:32px 16px; border-top:1px solid var(--border); }
+footer a { color:var(--accent); }
+@media (max-width:600px) { header h1 { font-size:1.3rem; } pre { font-size:.75rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Begleitseite zum Buch<br>„Webseiten mit KI-Agenten generieren"</h1>
+  <p>Alle Prompts, SQL-Snippets und Terminal-Befehle aus dem Buch — sortiert nach Kapitel, zum direkten Kopieren. Nichts abtippen.</p>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Suchen… (z. B. RLS, Stripe, Landing Page)">
+  </div>
+</header>
+<nav><a href="#ch0">Einleitung</a><a href="#ch1">Kapitel 1</a><a href="#ch2">Kapitel 2</a><a href="#ch3">Kapitel 3</a><a href="#ch4">Kapitel 4</a><a href="#ch5">Kapitel 5</a><a href="#ch6">Kapitel 6</a><a href="#ch7">Kapitel 7</a><a href="#ch8">Kapitel 8</a><a href="#ch9">Kapitel 9</a><a href="#ch10">Kapitel 10</a><a href="#ch11">Kapitel 11</a><a href="#ch12">Troubleshooting-Kompendium</a></nav>
+<main>
+
+    <section id="ch0">
+      <h2>Einleitung: Bevor du irgendetwas lernst — ein Beweis</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Schritt 2: Kopiere diesen Prompt in das Chatfenster und drücke Enter:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Erstelle mir eine komplette, moderne Webseite für ein
+fiktives Café namens &quot;Kaffeeklatsch&quot; in einer einzigen
+HTML-Datei. Dunkles, gemütliches Design, Menükarte mit
+4 Kaffeespezialitäten und Preisen, Öffnungszeiten,
+Kontaktbereich. Vollständig responsiv. Nur der Code,
+keine Erklärungen.</code></pre>
+      </div>
+    </section>
+    <section id="ch1">
+      <h2>Kapitel 1: Die KI-Tools 2026 im Überblick</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Dein erster Test. Tippe diese Nachricht ein:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Hallo! Ich lerne gerade, Webseiten mit KI zu bauen.
+Erkläre mir in 3 Sätzen, wie eine Webseite technisch
+funktioniert – so, dass es ein Zehnjähriger versteht.</code></pre>
+      </div>
+    </section>
+    <section id="ch2">
+      <h2>Kapitel 2: Dein erstes Projekt — eine Landing Page von null bis fertig</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Öffne claude.ai und starte einen neuen Chat. Kopiere diesen Prompt (Begleitseite, Prompt 2.1) und sende ihn:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Erstelle mir eine vollständige, professionelle Landing Page
+für einen Freelance-Webdesigner namens &quot;Max Müller&quot;.
+
+Technische Anforderungen:
+- Eine einzige HTML-Datei (HTML + CSS + JS zusammen)
+- Modernes, dunkles Design (Hintergrund: #0f172a, Akzentfarbe: #6366f1)
+- Vollständig responsiv (Mobile + Desktop)
+- Keine externen Libraries oder CDN-Links
+
+Sektionen:
+1. Navigation: Logo links, Menülinks rechts
+2. Hero: Headline &quot;Webseiten, die verkaufen&quot; + Unterzeile +
+   Button &quot;Kostenlos anfragen&quot;
+3. Leistungen: 3 Karten (Webdesign, SEO, Online-Shops) mit
+   Icon, Titel, Kurzbeschreibung
+4. Über mich: Foto-Platzhalter links, Text rechts
+5. Kontakt: Formular mit Name, E-Mail, Nachricht + Absenden-Button
+6. Footer mit Copyright
+
+Schreibe den kompletten Code. Keine Erklärungen, nur Code.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Jetzt kommt der Teil, der KI-Webentwicklung von allem unterscheidet, was es vorher gab. Du willst etwas ändern? Du besch</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Ändere auf der Landing Page folgendes:
+- Den Namen &quot;Max Müller&quot; durch &quot;Anna Schmidt&quot; ersetzen
+- Den Beruf &quot;Webdesigner&quot; durch &quot;Social-Media-Managerin&quot;
+- Die Akzentfarbe von #6366f1 auf #10b981 (grün) ändern
+- Den Button-Text auf &quot;Jetzt Beratung buchen&quot; ändern
+Gib mir den vollständigen aktualisierten Code.</code></pre>
+      </div>
+    </section>
+    <section id="ch3">
+      <h2>Kapitel 3: Prompts, die funktionieren — die KLAR-Formel</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Schlechter Prompt:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Erstelle eine Webseite für ein Restaurant.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">KLAR-Prompt:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>KONTEXT:
+Landing Page für &quot;Trattoria Milano&quot;, ein gehobenes
+italienisches Restaurant in München-Schwabing.
+Zielgruppe: Berufstätige 30-50, die einen besonderen
+Abend suchen. Ziel der Seite: Tischreservierungen.
+
+LAYOUT:
+- Elegantes, dunkles Design (Schwarz, Creme, Gold-Akzente)
+- Hero mit großflächigem Food-Bild (Platzhalter)
+- &quot;Jetzt Tisch reservieren&quot; als auffälliger Haupt-Button
+- Öffnungszeiten prominent sichtbar
+- Menü-Auszug mit 6 Gerichten und Preisen
+
+ANFORDERUNGEN:
+- Eine HTML-Datei (HTML + CSS zusammen)
+- Keine externen Libraries
+- Mobile-first, responsiv
+- Dezente Schrift mit Serifen für Überschriften
+
+RESULTAT:
+Vollständiger, kopierbarer HTML-Code. Keine Erklärungen.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Klingt absurd, ist aber einer der wirksamsten Tricks in diesem Buch. Wenn du nicht weißt, wie du etwas beschreiben solls</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Ich möchte eine Webseite für [dein Vorhaben] bauen lassen.
+Stelle mir 5 Fragen, deren Antworten du brauchst, um ein
+perfektes Ergebnis zu liefern. Erstelle danach aus meinen
+Antworten einen detaillierten Prompt und führe ihn aus.</code></pre>
+      </div>
+    </section>
+    <section id="ch4">
+      <h2>Kapitel 4: HTML &amp; CSS lesen lernen — dein 30-Minuten-Schnellkurs</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">HTML definiert, was auf der Seite ist — nicht, wie es aussieht. Es besteht aus „Tags&quot;: Wörtern in spitzen Klammern, die </span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Meine Webseite&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Das ist eine Überschrift&lt;/h1&gt;
+  &lt;p&gt;Das ist ein Absatz Text.&lt;/p&gt;
+  &lt;a href=&quot;https://google.com&quot;&gt;Das ist ein Link&lt;/a&gt;
+  &lt;img src=&quot;bild.jpg&quot; alt=&quot;Ein Bild&quot;&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">CSS bestimmt, wie die HTML-Elemente aussehen. Das Muster ist immer gleich: *Wen* betrifft es (Selektor), *was* wird gese</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>h1 {
+  color: white;
+  font-size: 48px;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 24px;
+}</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Wie kommen drei Karten *nebeneinander* statt untereinander? In 9 von 10 Fällen: Flexbox.</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>.container {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Der ganze Zweck dieses Kapitels in einem Beispiel. Vorher (ungenau):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Mach die Überschrift größer und bunter.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Nachher (präzise, weil du den Code lesen kannst):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Ändere die h1-Überschrift im Hero-Bereich:
+- font-size auf 72px
+- Farbverlauf statt Farbe:
+  background: linear-gradient(to right, #6366f1, #ec4899)</code></pre>
+      </div>
+    </section>
+    <section id="ch5">
+      <h2>Kapitel 5: React-Apps generieren — mit Cursor und Claude Code</h2>
+      
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Schritt 1: Öffne in Cursor das Terminal und tippe:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>npx create-next-app@latest meine-erste-app</code></pre>
+      </div>
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Schritt 3: Ins Projekt wechseln und starten:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>cd meine-erste-app
+npm run dev</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Öffne in der Dateileiste `app/page.tsx` — das ist deine Startseite. Drücke Cmd+K (Mac) oder Strg+K (Windows), um Cursors</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Ersetze den gesamten Inhalt dieser Seite durch eine
+professionelle Landing Page für einen Fitness-Trainer
+namens &quot;Coach Stefan&quot;.
+
+Design:
+- Dunkler Hintergrund (#111827), grüner Akzent (#10b981)
+- Hero mit großer Headline und CTA-Button
+- 3 Programm-Karten (Abnehmen, Muskelaufbau, Ausdauer)
+- Kontakt-Sektion
+Nutze Tailwind-CSS-Klassen für das Styling.</code></pre>
+      </div>
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Dasselbe Projekt kannst du mit Claude Code bauen, dem Terminal-Agenten aus Kapitel 1 (im Claude-Pro-Abo enthalten). Inst</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>npm install -g @anthropic-ai/claude-code
+cd meine-erste-app
+claude</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Die Projektstruktur verstehen</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>meine-erste-app/
+├── app/
+│   ├── page.tsx      ← deine Startseite (hier arbeitest du)
+│   ├── layout.tsx    ← der Rahmen um alle Seiten
+│   └── globals.css   ← globale Design-Einstellungen
+├── public/           ← Bilder und statische Dateien
+└── package.json      ← Projekt-Steckbrief und Abhängigkeiten</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Sage Cursor (Cmd+K bzw. Strg+K, oder im Chat-Panel):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Erstelle eine neue Seite unter /preise mit drei
+Preispaketen für Coach Stefan (Basic 49€, Pro 89€,
+Premium 149€ pro Monat) im selben Design wie die
+Startseite. Verlinke sie in der Navigation.</code></pre>
+      </div>
+    </section>
+    <section id="ch6">
+      <h2>Kapitel 6: Design &amp; UI — von „KI-generiert&quot; zu „Agentur-Niveau&quot;</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Der häufigste Laienfehler: alles vollpacken. Profis lassen Luft — großzügige Abstände signalisieren Wertigkeit (vergleic</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Füge deutlich mehr Weißraum hinzu:
+- Alle Sektionen: padding oben/unten mindestens 96px
+- Abstand zwischen Karten: 32px
+- Zeilenabstand im Fließtext: line-height 1.7
+- Maximale Textbreite: 65 Zeichen pro Zeile</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Das Auge braucht Führung: Was ist am wichtigsten? Was ist Beiwerk? Das regelst du fast ausschließlich über Schriftgröße </span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Stelle eine klare Typografie-Hierarchie her:
+- H1: 64px, font-weight 800, eng gesetzt (letter-spacing -0.02em)
+- H2: 40px, font-weight 700
+- Fließtext: 18px, Farbe #94a3b8 (gedimmt, nicht reinweiß)
+- Kleine Labels: 14px, GROSSBUCHSTABEN, letter-spacing 0.05em</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Amateur-Seiten benutzen acht Farben, Profi-Seiten drei: eine Hintergrundfarbe, eine Akzentfarbe, eine Textfarbe (plus Ab</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Verwende ausschließlich diese Farbpalette:
+- Hintergrund: #0f172a
+- Flächen/Karten: #1e293b
+- Akzent (nur für Buttons und Links): #6366f1
+- Text hell: #f8fafc / Text gedimmt: #94a3b8
+Keine weiteren Farben.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Wenn Karten 16px-Rundungen haben, Buttons aber 4px und Bilder 24px, wirkt die Seite „irgendwie unruhig&quot;, ohne dass man s</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Vereinheitliche alle border-radius-Werte:
+Buttons 12px, Karten 16px, kleine Badges 6px,
+große Container 24px. Keine anderen Werte.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Rahmen (borders) machen Seiten kleinteilig und altmodisch. Moderne Seiten trennen Flächen durch subtile Schatten und Far</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Ersetze alle sichtbaren Rahmen durch Tiefe:
+- Karten: box-shadow: 0 4px 24px rgba(0,0,0,0.3)
+- Buttons: dezenter farbiger Schatten passend zur Akzentfarbe
+- Rahmen nur noch hauchdünn und halbtransparent, wo nötig</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Gute Animationen spürt man mehr, als man sie sieht. Schlechte Animationen sind der schnellste Weg zurück zum Amateur-Loo</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Füge dezente Animationen hinzu:
+1. Karten: sanftes Einblenden beim Scrollen ins Bild (fade-in + leicht nach oben)
+2. Hero-Headline: slide-up beim Laden der Seite
+3. Buttons: scale(1.03) beim Hover, transition 0.2s
+4. Navigation: Hintergrund wird beim Scrollen undurchsichtig
+Alle Animationen unter 0.5s, dezent, keine Endlos-Animationen.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Und so setzt du sie ein:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Gestalte meine Seite im Stil von stripe.com:
+sehr clean, viel Weißraum, dezente Farbverläufe im
+Hintergrund, moderne Typografie. Behalte Struktur
+und Inhalte exakt bei, ändere nur das Design.</code></pre>
+      </div>
+    </section>
+    <section id="ch7">
+      <h2>Kapitel 7: Backend &amp; Datenbanken — deine App bekommt ein Gedächtnis</h2>
+      
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Wir arbeiten in der App aus Kapitel 5 weiter. Im Cursor-Terminal (Dev-Server mit Strg+C stoppen, falls er läuft):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>npm install @supabase/supabase-js</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Erstelle im Projektordner (oberste Ebene, neben `package.json`) eine Datei namens `.env.local` mit diesem Inhalt — natür</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>NEXT_PUBLIC_SUPABASE_URL=https://deinprojekt.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=dein-anon-key</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Jetzt lass die KI die Verbindung bauen. In Cursor (Cmd+K / Strg+K):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Erstelle eine Datei lib/supabase.ts, die einen Supabase-Client
+exportiert. Nutze die Umgebungsvariablen
+NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_ANON_KEY.</code></pre>
+      </div>
+      <div class="card" data-type="SQL">
+        <div class="card-head">
+          <span class="badge" style="background:#0ea5a4">SQL</span>
+          <span class="label">Gehe im Supabase-Dashboard zum SQL Editor und führe aus (Begleitseite, Snippet 7.1):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>CREATE TABLE kontaktanfragen (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  nachricht TEXT NOT NULL,
+  erstellt_am TIMESTAMPTZ DEFAULT now()
+);
+
+ALTER TABLE kontaktanfragen ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY &quot;jeder_darf_einsenden&quot;
+ON kontaktanfragen FOR INSERT WITH CHECK (true);</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Sage Cursor (im Chat-Panel, damit es mehrere Dateien ändern darf):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Aktualisiere das Kontaktformular auf meiner Seite:
+1. Felder: Name, E-Mail, Nachricht (React useState)
+2. Beim Absenden: Eintrag in die Supabase-Tabelle
+   &quot;kontaktanfragen&quot; speichern (Client aus lib/supabase.ts)
+3. Während des Speicherns: Button deaktiviert mit &quot;Wird gesendet...&quot;
+4. Bei Erfolg: Formular leeren + Meldung &quot;Danke! Ich melde mich.&quot;
+5. Bei Fehler: rote Meldung &quot;Etwas ist schiefgegangen, bitte
+   erneut versuchen.&quot;</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Jetzt das Zweite, was fast jede echte App braucht: Nutzer, die sich registrieren und einloggen. Supabase Auth macht das </span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue Login und Registrierung mit Supabase Auth:
+1. Seite app/login/page.tsx: E-Mail + Passwort,
+   supabase.auth.signInWithPassword(), Link zur Registrierung
+2. Seite app/registrieren/page.tsx: E-Mail + Passwort +
+   Passwort wiederholen, supabase.auth.signUp()
+3. Seite app/dashboard/page.tsx: Nur für eingeloggte Nutzer –
+   nicht eingeloggte werden zu /login umgeleitet. Zeige
+   &quot;Willkommen, [E-Mail]&quot; und einen Logout-Button.
+Design passend zum Rest der Seite.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Du musst diesen Code nicht schreiben können — aber erkenne das Muster, denn es taucht in den Projekten von Teil 3 ständi</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>// Daten lesen
+const { data } = await supabase
+  .from(&#x27;kontaktanfragen&#x27;).select(&#x27;*&#x27;)
+
+// Daten einfügen
+const { error } = await supabase
+  .from(&#x27;kontaktanfragen&#x27;)
+  .insert({ name: &#x27;Max&#x27;, email: &#x27;max@test.de&#x27;, nachricht: &#x27;Hallo!&#x27; })
+
+// Daten löschen
+const { error } = await supabase
+  .from(&#x27;kontaktanfragen&#x27;).delete().eq(&#x27;id&#x27;, &#x27;die-id&#x27;)</code></pre>
+      </div>
+    </section>
+    <section id="ch8">
+      <h2>Kapitel 8: Deployment &amp; Domain — deine Seite geht live</h2>
+      
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">3. Im Cursor-Terminal, im Projektordner (ersetze DEINNAME durch deinen GitHub-Benutzernamen):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>git init
+git add .
+git commit -m &quot;Erste Version meiner Webseite&quot;
+git branch -M main
+git remote add origin https://github.com/DEINNAME/meine-webseite.git
+git push -u origin main</code></pre>
+      </div>
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Ab jetzt gilt: Jede Änderung, die du zu GitHub hochlädst, geht automatisch live. Der komplette Update-Workflow deiner We</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>git add .
+git commit -m &quot;Design verbessert&quot;
+git push</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">3. Vercel zeigt dir zwei DNS-Einträge an, die du beim Domain-Anbieter einträgst (im dortigen DNS-Menü):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Typ: A       Name: @      Wert: 76.76.21.21
+Typ: CNAME   Name: www    Wert: cname.vercel-dns.com</code></pre>
+      </div>
+    </section>
+    <section id="ch9">
+      <h2>Kapitel 9: Echtes Projekt — ein kompletter Online-Shop mit Stripe</h2>
+      
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Neues Projekt im Terminal:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>npx create-next-app@latest mein-shop
+cd mein-shop
+npm install @supabase/supabase-js stripe @stripe/stripe-js</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">(Bei den Fragen: dieselben Antworten wie in Kapitel 5.) Lege außerdem ein neues Supabase-Projekt an (wie in Kapitel 7, N</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>NEXT_PUBLIC_SUPABASE_URL=deine-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=dein-key
+STRIPE_SECRET_KEY=kommt-in-etappe-4
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=kommt-in-etappe-4
+NEXT_PUBLIC_APP_URL=http://localhost:3000</code></pre>
+      </div>
+      <div class="card" data-type="SQL">
+        <div class="card-head">
+          <span class="badge" style="background:#0ea5a4">SQL</span>
+          <span class="label">Im Supabase SQL Editor (Begleitseite, Snippet 9.1):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>CREATE TABLE products (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  description TEXT,
+  price INTEGER NOT NULL,      -- Preis in Cent: 1990 = 19,90 €
+  image_url TEXT,
+  in_stock BOOLEAN DEFAULT true,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+ALTER TABLE products ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY &quot;produkte_oeffentlich_lesbar&quot;
+ON products FOR SELECT USING (true);
+
+INSERT INTO products (name, description, price) VALUES
+(&#x27;Minimalist Notebook&#x27;, &#x27;Hochwertiges Notizbuch A5, 192 Seiten&#x27;, 1990),
+(&#x27;Mechanical Pencil Set&#x27;, &#x27;3er-Set Druckbleistifte 0.5mm&#x27;, 2990),
+(&#x27;Desk Organizer&#x27;, &#x27;Schreibtisch-Organizer aus Bambus&#x27;, 3490),
+(&#x27;Washi Tape Collection&#x27;, &#x27;10er-Set japanisches Dekoband&#x27;, 1490);</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Jetzt die größte Etappe. Gib Cursor (Chat-Panel) oder Claude Code diesen Auftrag:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue die Shop-Startseite (app/page.tsx) für meinen
+Schreibwaren-Shop &quot;Papier &amp; Co&quot;:
+
+DATEN: Lade alle Produkte mit in_stock=true aus der
+Supabase-Tabelle &quot;products&quot; (Client in lib/supabase.ts
+erstellen, Umgebungsvariablen sind gesetzt).
+
+AUFBAU:
+1. Header: Logo-Text links, rechts ein Warenkorb-Icon mit
+   Badge (Anzahl Artikel im Warenkorb)
+2. Hero: Headline &quot;Einfach. Schön. Funktional.&quot; + Unterzeile
+3. Produkt-Grid: mobil 2 Spalten, Desktop 4 Spalten.
+   Pro Karte: Bildplatzhalter, Name, Beschreibung, Preis
+   formatiert als &quot;19,90 €&quot; (price ist in Cent!), Button
+   &quot;In den Warenkorb&quot;
+4. Warenkorb-Sidebar: schiebt sich von rechts ein beim Klick
+   aufs Icon. Zeigt Artikel mit Menge (+/- Buttons), Preis,
+   Entfernen-Button, Gesamtsumme, Button &quot;Zur Kasse&quot;.
+   Halbtransparentes Overlay dahinter, Klick darauf schließt.
+
+STATE: Warenkorb als React-State: {id, name, price, quantity}.
+Gleicher Artikel erneut hinzugefügt = Menge +1.
+
+DESIGN: Heller, minimalistischer Papeterie-Stil: viel Weiß,
+warmes Grau, eine Akzentfarbe (#b45309), dezente Schatten,
+großzügiger Weißraum.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Etappe 5: Der Checkout (45 Min.)</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue den Stripe-Checkout für meinen Shop:
+
+1. API-Route app/api/checkout/route.ts (POST):
+   - Empfängt die cartItems [{id, name, price, quantity}]
+   - WICHTIG: Vertraue den Preisen aus dem Request nicht.
+     Lade die echten Preise anhand der IDs frisch aus der
+     Supabase-Tabelle &quot;products&quot; (Sicherheit!)
+   - Erstellt eine Stripe Checkout Session (mode: &#x27;payment&#x27;,
+     currency: &#x27;eur&#x27;) mit den Artikeln
+   - success_url: NEXT_PUBLIC_APP_URL/danke?session_id={CHECKOUT_SESSION_ID}
+   - cancel_url: NEXT_PUBLIC_APP_URL
+   - Gibt session.url als JSON zurück
+
+2. Der &quot;Zur Kasse&quot;-Button in der Sidebar ruft die Route auf
+   und leitet den Browser zu session.url weiter.
+
+3. Seite app/danke/page.tsx: freundliche Bestellbestätigung
+   &quot;Danke für deine Bestellung!&quot; im Design des Shops.</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Stripe stellt Test-Kreditkarten bereit. Die wichtigste:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Kartennummer:  4242 4242 4242 4242
+Gültig bis:    beliebiges Datum in der Zukunft
+CVC:           beliebige 3 Ziffern</code></pre>
+      </div>
+    </section>
+    <section id="ch10">
+      <h2>Kapitel 10: Echtes Projekt — dein SaaS-MVP mit Abo-Zahlungen</h2>
+      
+      <div class="card" data-type="Terminal">
+        <div class="card-head">
+          <span class="badge" style="background:#e0762e">Terminal</span>
+          <span class="label">Etappe 1: Setup (15 Min.)</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>npx create-next-app@latest link-bio
+cd link-bio
+npm install @supabase/supabase-js stripe @stripe/stripe-js</code></pre>
+      </div>
+      <div class="card" data-type="SQL">
+        <div class="card-head">
+          <span class="badge" style="background:#0ea5a4">SQL</span>
+          <span class="label">Zwei Tabellen: Profile (ein Profil pro Nutzer) und Links. Im SQL Editor (Begleitseite, Snippet 10.1):</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>CREATE TABLE profiles (
+  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  username TEXT UNIQUE NOT NULL,
+  display_name TEXT,
+  bio TEXT,
+  is_pro BOOLEAN DEFAULT false,
+  stripe_customer_id TEXT,
+  stripe_subscription_id TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE TABLE links (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  url TEXT NOT NULL,
+  position INTEGER DEFAULT 0,
+  is_active BOOLEAN DEFAULT true,
+  click_count INTEGER DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE links ENABLE ROW LEVEL SECURITY;
+
+-- Jeder darf Profile &amp; aktive Links LESEN (öffentliche Profilseiten!)
+CREATE POLICY &quot;profile_oeffentlich_lesbar&quot;
+ON profiles FOR SELECT USING (true);
+
+CREATE POLICY &quot;links_oeffentlich_lesbar&quot;
+ON links FOR SELECT USING (is_active = true);
+
+-- Nur der eingeloggte Besitzer darf sein Profil anlegen/ändern
+CREATE POLICY &quot;eigenes_profil_anlegen&quot;
+ON profiles FOR INSERT WITH CHECK (auth.uid() = id);
+
+CREATE POLICY &quot;eigenes_profil_aendern&quot;
+ON profiles FOR UPDATE USING (auth.uid() = id);
+
+-- Nur der Besitzer darf seine Links verwalten
+CREATE POLICY &quot;eigene_links_anlegen&quot;
+ON links FOR INSERT WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY &quot;eigene_links_aendern&quot;
+ON links FOR UPDATE USING (auth.uid() = user_id);
+
+CREATE POLICY &quot;eigene_links_loeschen&quot;
+ON links FOR DELETE USING (auth.uid() = user_id);</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Etappe 3: Auth + Profil-Erstellung (60 Min.)</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue Registrierung und Login mit Supabase Auth:
+
+1. app/registrieren/page.tsx:
+   - Felder: Username (wird Teil der öffentlichen URL),
+     E-Mail, Passwort
+   - Username: nur Kleinbuchstaben/Zahlen/Bindestrich,
+     live prüfen ob er in &quot;profiles&quot; noch frei ist
+   - Nach signUp: Eintrag in &quot;profiles&quot; anlegen (id = user.id,
+     username, display_name = username)
+   - Danach redirect zu /dashboard
+
+2. app/login/page.tsx: E-Mail + Passwort, Link zu
+   /registrieren, nach Login redirect zu /dashboard
+
+3. Middleware oder Layout-Check: /dashboard nur für
+   eingeloggte Nutzer, sonst redirect zu /login</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Etappe 4: Das Dashboard (60–90 Min.)</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue das Dashboard (app/dashboard/page.tsx) für eingeloggte
+Nutzer:
+
+1. Kopfbereich: &quot;Dein Profil: deine-app.de/[username]&quot; mit
+   Kopier-Button für die URL, Logout-Button
+2. Links-Manager:
+   - Alle eigenen Links, sortiert nach position
+   - Pro Link: Titel, URL, Schalter aktiv/inaktiv,
+     Löschen-Button, Klick-Zähler anzeigen
+   - Formular &quot;Neuen Link hinzufügen&quot;: Titel + URL
+3. Free-Limit: Wenn is_pro = false und schon 3 Links
+   existieren, das Hinzufügen-Formular deaktivieren und
+   stattdessen eine Upgrade-Box zeigen:
+   &quot;Hol dir Pro für 9,90 €/Monat – unbegrenzte Links&quot;
+   mit Button &quot;Jetzt upgraden&quot; (Funktion kommt später)
+4. Design: cleanes App-Dashboard, dunkles Theme</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Etappe 5: Die öffentliche Profilseite (45 Min.)</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue die öffentliche Profilseite app/[username]/page.tsx:
+
+- Lade Profil und aktive Links anhand des Usernames aus der URL
+- Existiert der Username nicht: 404-Seite
+- Anzeige: Avatar-Kreis mit Initialen, Display-Name, Bio,
+  darunter alle aktiven Links als große Buttons (volle Breite,
+  in position-Reihenfolge)
+- Beim Klick auf einen Link: click_count +1, dann weiterleiten
+- Meta-Tags (Titel, Beschreibung) für Social Sharing
+- Design: mobil-optimiert zuerst – diese Seite wird zu 90 %
+  auf Handys geöffnet (Link in der Instagram-Bio!)</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">6b — Checkout und Webhook bauen:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Baue das Pro-Abo mit Stripe:
+
+1. app/api/stripe/checkout/route.ts (POST):
+   - Nur für eingeloggte Nutzer
+   - Erstellt Checkout Session mit mode: &#x27;subscription&#x27;,
+     price: STRIPE_PRO_PRICE_ID
+   - Speichert die User-ID als client_reference_id
+   - success_url: /dashboard?upgraded=true, cancel_url: /dashboard
+   - Der &quot;Jetzt upgraden&quot;-Button im Dashboard ruft diese Route
+
+2. app/api/stripe/webhook/route.ts (POST):
+   - Verifiziert die Stripe-Signatur mit STRIPE_WEBHOOK_SECRET
+   - checkout.session.completed → profiles: is_pro = true,
+     stripe_customer_id und stripe_subscription_id speichern
+   - customer.subscription.deleted → is_pro = false
+   - Nutze für die DB-Updates den Supabase Service Role Key
+     (SUPABASE_SERVICE_ROLE_KEY) – der Webhook hat keinen
+     eingeloggten Nutzer!</code></pre>
+      </div>
+    </section>
+    <section id="ch11">
+      <h2>Kapitel 11: Dein erstes Kundenprojekt — eine Simulation von A bis Z</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Sabine hat unterschrieben und alle Inhalte geliefert. Jetzt kommt der Teil, den du schon kennst — mit einem Unterschied:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Erstelle eine einseitige Webseite für ein Kosmetikstudio als einzelne HTML-Datei
+mit eingebettetem CSS.
+
+Kontext: „Kosmetikstudio Berger&quot; in Augsburg, Inhaberin Sabine Berger,
+Zielgruppe Frauen 30-60. Stil: hell, elegant, ruhig — große Bilder, viel
+Weißraum, dezente Farben (Creme, sanftes Rosé, dunkles Grau für Text).
+Keine grellen Farben, keine verspielten Schriften.
+
+Aufbau:
+1. Hero: Studioname, Slogan „Zeit für Sie&quot;, Button „Termin buchen&quot;
+   (Link-Platzhalter für Treatwell)
+2. Behandlungen &amp; Preise: 6 Behandlungen als Karten mit Name, Kurzbeschreibung,
+   Dauer, Preis (Platzhaltertexte)
+3. Über mich: Foto-Platzhalter links, Text rechts, auf dem Handy untereinander
+4. Kundenstimmen: 3 Zitate mit Vornamen
+5. Kontakt: Adresse, Telefon (als tel:-Link), E-Mail (als mailto:-Link),
+   Öffnungszeiten, eingebettete Google-Maps-Karte als Platzhalter
+6. Footer: Links zu Impressum und Datenschutz
+
+Anforderungen: mobile-first, sanfte Übergänge beim Scrollen, keine externen
+Bibliotheken, gut lesbare Schriftgrößen (mindestens 16px Fließtext).</code></pre>
+      </div>
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Kundenfeedback ist fast nie technisch präzise. Deine Aufgabe ist die Übersetzung von Gefühl in Änderung. So gehst du vor</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Überarbeite die Seite mit drei Änderungen:
+
+1. „Wirkt kalt&quot;: Ersetze das Creme-Weiß durch einen wärmeren Elfenbein-Ton
+   und füge im Hero einen warmen Farbverlauf ein. Runde die Ecken der
+   Behandlungskarten stärker ab.
+2. „Behandlungen gehen unter&quot;: Verschiebe die Behandlungs-Sektion direkt
+   unter den Hero und gib ihr eine dezente Hintergrundfarbe, damit sie
+   sich abhebt. Vergrößere die Preise.
+3. Ersetze das Rosé durchgehend durch ein gedecktes Altrosa
+   (Richtung #C4A0A0).</code></pre>
+      </div>
+    </section>
+    <section id="ch12">
+      <h2>Troubleshooting-Kompendium: Die 25 häufigsten Fehler und ihre Lösungen</h2>
+      
+      <div class="card" data-type="Prompt">
+        <div class="card-head">
+          <span class="badge" style="background:#7c5cff">Prompt</span>
+          <span class="label">Der Universal-Prompt für jeden Fehler:</span>
+          <button class="copy" onclick="copyCode(this)">Kopieren</button>
+        </div>
+        <pre><code>Ich bekomme folgenden Fehler: [exakte Fehlermeldung einfügen]
+
+Kontext: [Was hast du gerade gemacht? Welcher Schritt?]
+Das habe ich schon versucht: [falls zutreffend]
+
+Erkläre mir die Ursache in einfachen Worten und gib mir die Lösung
+Schritt für Schritt.</code></pre>
+      </div>
+    </section>
+</main>
+<footer>
+  <p>© 2026 Franco de la Corte — Begleitmaterial zum Buch „Webseiten mit KI-Agenten generieren".<br>
+  Die Inhalte dürfen für eigene und kommerzielle Projekte frei verwendet werden.</p>
+</footer>
+<script>
+function copyCode(btn) {
+  const code = btn.closest('.card').querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Kopiert ✓'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Kopieren'; btn.classList.remove('done'); }, 1600);
+  });
+}
+document.getElementById('search').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const hit = card.innerText.toLowerCase().includes(q);
+    card.classList.toggle('hidden', !hit);
+  });
+  document.querySelectorAll('main section').forEach(sec => {
+    const visible = sec.querySelectorAll('.card:not(.hidden)').length;
+    sec.classList.toggle('hidden', visible === 0);
+  });
+});
+</script>
+</body>
+</html>
